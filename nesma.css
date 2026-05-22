@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #000;
+}
+
+header {
+  position: relative;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #242020;
+}
+
+.navbar a {
+  margin-left: 40px;
+  text-decoration: none;
+  color: rgb(230, 226, 226);
+  font-weight: bold;
+}
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.hero-banner .hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner .hero-text {
+  position: absolute;
+  top: 50%;          /* منتصف الصفحة عموديًا */
+  left: 50%;         /* منتصف الصفحة أفقيًا */
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  background-color: rgba(0,0,0,0.6); /* خلفية شفافة للنص */
+  padding: 15px 25px;
+  border-radius: 8px;
+}
+
+.hero-banner .hero-text h1 {
+  font-size: 48px;
+}
+
+.hero-banner .hero-text h1 span {
+  background-color: black;
+  padding: 8px 12px;
+  margin-right: 8px;
+  border-radius: 4px;
+}
+
+.hero-image {
+  background: url('image/architect.jpg') no-repeat center center/cover;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image h1 {
+  color: white;
+  font-size: 40px;
+  background-color: rgba(0,0,0,0.6);
+  padding: 10px 20px;
+}
+
+.hero-image h1 span {
+  background-color: black;
+  padding: 5px 10px;
+  margin-right: 5px;
+}
+
+.projects, .about, .contact {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.project {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.project img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.project-title {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.project:hover {
+  transform: scale(1.03);
+}
+
+.about p {
+  margin: 20px 0;
+}
+
+.team {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.member {
+  flex: 1;
+  min-width: 200px;
+  text-align: left;
+}
+
+.member img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.member button {
+  margin-top: 10px;
+  padding: 5px 10px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact input, .contact textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.contact button {
+  width: 150px;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: black;
+  color: white;
+}  
+/*تنسيقات موبايل*/
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .navbar nav a {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .hero-image h1 {
+    font-size: 24px;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .project img {
+    height: 200px;
+  }
+}
+  .team {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .member {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .contact form {
+    width: 100%;
+  }
+
+  .contact input,
+  .contact textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .contact button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  footer p {
+    font-size: 14px;
+  } 
+   /*تنسيق خاص بشاشات الآيباد (من 600px إلى 1024px) */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+  }
+
+  .project img {
+    width: 100%;
+    height: auto;
+  }
+
+  .team {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .member {
+    width: 45%;
+    text-align: center;
+  }
+
+  .contact form {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .hero-image h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  footer {
+    font-size: 14px;
+    text-align: center;
+    padding: 10px;
+  }
+}
